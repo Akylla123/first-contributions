@@ -62,7 +62,7 @@ pre{background:var(--card);border-radius:12px;padding:16px;white-space:pre-wrap;
 <body>
 <section class="band">
 <h1>“1 milhão em crédito: como essa conta funciona?” — versão AEICH</h1>
-<p class="lead">Mesmos valores e a mesma narrativa do reel de referência, recontados por você numa conversa com a Bia, brasileira que mora nos EUA. Aperte play para ver e ouvir a prévia: a voz é a do navegador, só para sentir o ritmo. Na tela não aparece texto nem número; os valores entram depois, na edição.</p>
+<p class="lead">Mesmos valores do reel de referência, recontados por você com a Bia, sua assessorada que mora nos EUA, em Plano A, B e C. Aperte play para ver e ouvir a prévia: a voz é a do navegador, só para sentir o ritmo. Na tela não aparece texto nem número; os valores entram depois, na edição.</p>
 <div class="top">
   <div class="phone" aria-label="Prévia vertical do reel">
     <div class="prog" id="prog"></div>
@@ -78,17 +78,17 @@ pre{background:var(--card);border-radius:12px;padding:16px;white-space:pre-wrap;
       <button id="mute">Som: ligado</button>
     </div>
     <p class="note" id="cnt"></p>
-    <p class="note">Simulação hipotética. Contemplação não é garantida; valorização do imóvel, aluguéis e rendimento são projeções e não se somam entre os caminhos.</p>
+    <p class="note">Simulação. Contemplação não é garantida; valorização do imóvel e aluguéis são projeções. Os planos não se somam.</p>
   </div>
 </div>
 </section>
 
 <section class="band">
-<h2>Os três caminhos depois de contemplar no mês 12</h2>
-<p class="lead">Carta de R$ 1.067.023,00 num grupo em andamento há 15 meses (225 meses restantes). Parcela cheia R$ 5.904,19, reduzida em 50% até contemplar: R$ 2.952,10. Os caminhos são alternativos.</p>
+<h2>Plano A, B e C depois de contemplar no mês 12</h2>
+<p class="lead">Carta de R$ 1.067.023,00 num grupo em andamento há 15 meses (225 meses restantes). Parcela cheia R$ 5.904,19, reduzida em 50% até contemplar: R$ 2.952,10. Os planos são alternativos: a assessorada escolhe um.</p>
 <div class="paths" id="paths"></div>
 <table class="stack" style="margin-top:24px">
-<thead><tr><th>Contemplação</th><th>Caminho imóvel + aluguel</th><th>Diferença para o mês 12</th></tr></thead>
+<thead><tr><th>Contemplação</th><th>Plano B · imóvel + aluguel</th><th>Diferença para o mês 12</th></tr></thead>
 <tbody id="cmp"></tbody>
 </table>
 </section>
@@ -107,19 +107,20 @@ pre{background:var(--card);border-radius:12px;padding:16px;white-space:pre-wrap;
 <script>
 {
 const S=[
+{w:'A',t:'Essa é a Bia, minha assessorada. Ela mora nos Estados Unidos e quer construir patrimônio no Brasil.',v:'',p:'intro',d:'Ákylla apresenta a Bia, que acena; avião e mala ao fundo.'},
 {w:'B',t:'Ákylla, todo mundo fala que consórcio é pra quem não tem pressa. Vale a pena pra quem mora fora como eu?',v:'',p:'hook',d:'Bia chega com mala e avião ao fundo, cara de dúvida.'},
 {w:'A',t:'Vou te mostrar com números. Uma carta de 1 milhão e 67 mil, num grupo que já anda há 15 meses. Faltam 225.',v:'<b>R$ 1.067.023,00</b>grupo com 15 meses · 225 restantes',p:'card',d:'Ákylla mostra uma folha grande com uma moeda desenhada e um calendário.'},
 {w:'A',t:'A parcela cheia seria 5.904. Mas até contemplar você paga a reduzida: 2.952. Metade.',v:'<b>R$ 2.952,10</b>reduzida até contemplar (cheia R$ 5.904,19)',p:'half',d:'Uma barra cheia se parte ao meio; metade cai.'},
 {w:'B',t:'E se eu for contemplada no mês 12?',v:'',p:'cal',d:'Calendário com um círculo marcado; Bia aponta.'},
-{w:'A',t:'Aí você tem três caminhos. E atenção: eles não se somam. Você escolhe um.',v:'3 caminhos alternativos',p:'fork',d:'Um caminho se divide em três setas.'},
-{w:'A',t:'Caminho um: vender a carta contemplada, por uns 266 mil. Você pagou 35 mil de parcelas. Sobram 231 mil de resultado em um ano.',v:'<b>R$ 231.330,59</b>venda R$ 266.755,75 − parcelas R$ 35.425,16',p:'sell',d:'Ákylla entrega a folha para uma terceira mão; uma pilha de moedas aparece.'},
+{w:'A',t:'Aí a gente já tem o seu plano A, plano B e plano C. Você escolhe um. Eles não se somam.',v:'Plano A · Plano B · Plano C',p:'fork',d:'Um caminho se divide em três setas.'},
+{w:'A',t:'Plano A: vender a carta contemplada, por uns 266 mil. Você pagou 35 mil de parcelas. Sobram 231 mil de resultado em um ano.',v:'<b>R$ 231.330,59</b>venda R$ 266.755,75 − parcelas R$ 35.425,16',p:'sell',d:'Ákylla entrega a folha para uma terceira mão; uma pilha de moedas aparece.'},
 {w:'B',t:'Em um ano?!',v:'',p:'wow',d:'Bia com as mãos na cabeça, estrelinhas.'},
-{w:'A',t:'Caminho dois: comprar hoje um imóvel de 1 milhão. Em 225 meses ele pode valer 5 milhões e 790 mil.',v:'<b>R$ 5.792.872,13</b>valor estimado do imóvel no fim do plano',p:'house',d:'Uma casa pequena cresce até virar prédio.'},
+{w:'A',t:'Plano B: comprar hoje um imóvel de 1 milhão. Em 225 meses ele pode valer 5 milhões e 790 mil.',v:'<b>R$ 5.792.872,13</b>valor estimado do imóvel no fim do plano',p:'house',d:'Uma casa pequena cresce até virar prédio.'},
 {w:'A',t:'Somando 3 milhões e 600 mil de aluguel, e tirando 2 milhões e 340 mil de parcelas, o resultado projetado é de 7 milhões.',v:'<b>R$ 7.050.878,06</b>+ aluguéis R$ 3.599.354,67 − parcelas R$ 2.341.348,74',p:'rent',d:'Moedas saem da casa e enchem um cofre.'},
 {w:'B',t:'Eu aqui fora, e o imóvel no Brasil pagando a própria parcela…',v:'',p:'abroad',d:'Bia sorri, um avião liga ela à casa.'},
-{w:'A',t:'Caminho três: deixar o crédito rendendo na administradora. Na hipótese de 1% ao mês, ele chega a 8 milhões e 880 mil. Tirando as parcelas, 6 milhões e 540 mil.',v:'<b>R$ 6.543.016,34</b>saldo bruto R$ 8.884.365,08 − parcelas R$ 2.341.348,74',p:'plant',d:'Uma planta com moedas cresce num vaso.'},
+{w:'A',t:'Plano C: deixar o crédito rendendo na administradora, a 1% ao mês, que é a média de mercado hoje. Ele chega a 8 milhões e 880 mil. Tirando as parcelas, 6 milhões e 540 mil.',v:'<b>R$ 6.543.016,34</b>saldo bruto R$ 8.884.365,08 − parcelas R$ 2.341.348,74',p:'plant',d:'Uma planta com moedas cresce num vaso.'},
 {w:'B',t:'E se eu não for contemplada no mês 12?',v:'',p:'clock',d:'Relógio com ponteiros girando; Bia preocupada.'},
-{w:'A',t:'Pra isso existe estratégia: sorteio, fidelidade de 6 e 12 meses, lance. Contemplando no mês 24, o projetado do imóvel fica em 6 milhões e 740 mil. No mês 36, 6 milhões e 430 mil.',v:'<b>R$ 6.742.660,28</b> mês 24 · <b>R$ 6.433.262,42</b> mês 36',p:'bars',d:'Três barras altas quase do mesmo tamanho.'},
+{w:'A',t:'Pra isso existe estratégia: sorteio, fidelidade de 6 e 12 meses, lance. Contemplando no mês 24, o plano B fica em 6 milhões e 740 mil. No mês 36, 6 milhões e 430 mil.',v:'<b>R$ 6.742.660,28</b> mês 24 · <b>R$ 6.433.262,42</b> mês 36',p:'bars',d:'Três barras altas quase do mesmo tamanho.'},
 {w:'A',t:'Consórcio não é sorte, é planejamento. Paciência com estratégia vira patrimônio, sem juros.',v:'',p:'hug',d:'As duas fazem um toca-aqui; coração.'},
 {w:'A',t:'Se alguém te disse que consórcio não funciona, me chama no direct. Eu monto a simulação do seu plano.',v:'Chamada: direct',p:'cta',d:'Ákylla olha pra câmera e aponta para baixo.'}
 ];
@@ -132,6 +133,7 @@ const AR={rest:'<path d="M0 -80 L-30 -30 M0 -80 L30 -30"/>',point:'<path d="M0 -
 const coin=(x,y,r=13)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r*.55}"/>`;
 const stack=(x,y,n)=>Array.from({length:n},(_,i)=>`<ellipse cx="${x}" cy="${y-i*9}" rx="18" ry="6" fill="#fff"/>`).join('');
 const P={
+intro:()=>`<g class="fade"><path d="M40 110 l40 10 l30 -16 l-6 12 l18 4 l-50 4 l-28 18 l6 -16 z" fill="#fff"/><rect x="300" y="500" width="40" height="56" rx="8" fill="#fff"/><path d="M310 500 v-12 h20 v12"/></g><g class="pop"><path d="M180 230 c-16 -20 -42 0 -22 20 l22 18 l22 -18 c20 -20 -6 -40 -22 -20" fill="#fff"/></g>`,
 hook:()=>`<g class="fade"><path d="M40 110 l40 10 l30 -16 l-6 12 l18 4 l-50 4 l-28 18 l6 -16 z" fill="#fff"/><rect x="300" y="500" width="40" height="56" rx="8" fill="#fff"/><path d="M310 500 v-12 h20 v12"/></g><g class="pop"><text x="0" y="0" opacity="0"></text><path d="M222 230 q0 -26 22 -26 q22 0 22 22 q0 16 -18 22 v14"/><circle cx="248" cy="268" r="3" fill="#111"/></g>`,
 card:()=>`<g class="pop"><rect x="110" y="120" width="140" height="110" rx="10" fill="#fff"/>${coin(180,165,24)}<path d="M128 210 h104"/></g><g class="fade"><rect x="40" y="70" width="60" height="54" rx="6" fill="#fff"/><path d="M40 86 h60"/>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<circle cx="${50+c*13}" cy="${98+r*10}" r="1.8" fill="#111"/>`).join('')).join('')}</g>`,
 half:()=>`<g><rect x="70" y="150" width="220" height="40" rx="8" fill="#fff"/><path d="M180 140 v60" stroke-dasharray="6 8"/><g class="fade" style="animation-delay:.6s"><rect x="186" y="200" width="104" height="40" rx="8" fill="#fff" transform="rotate(14 238 220)"/></g><rect x="70" y="150" width="110" height="40" rx="8" fill="#111"/></g>`,
@@ -148,7 +150,7 @@ bars:()=>`<g><path d="M70 270 H300"/>${[[90,170],[160,160],[230,152]].map(([x,h]
 hug:()=>`<g class="pop"><path d="M180 190 c-24 -30 -64 0 -32 30 l32 28 l32 -28 c32 -30 -8 -60 -32 -30" fill="#111"/></g>`,
 cta:()=>`<g class="fade"><path d="M70 120 h220 a14 14 0 0 1 14 14 v70 a14 14 0 0 1 -14 14 h-150 l-26 22 v-22 h-44 a14 14 0 0 1 -14 -14 v-70 a14 14 0 0 1 14 -14z" fill="#fff"/><path d="M110 165 l40 -24 v48 z" fill="#111"/><path d="M180 150 h80 M180 175 h60" /></g>`
 };
-const POSE={hook:['rest','up','x'],card:['hold','rest'],half:['point','rest'],cal:['rest','pointL'],fork:['up','rest'],sell:['hold','rest'],wow:['rest','head','wow'],house:['point','rest'],rent:['point','rest'],abroad:['rest','up'],plant:['point','rest'],clock:['rest','head','sad'],bars:['point','rest'],hug:['up','up'],cta:['down','rest']};
+const POSE={intro:['point','up'],hook:['rest','up','x'],card:['hold','rest'],half:['point','rest'],cal:['rest','pointL'],fork:['up','rest'],sell:['hold','rest'],wow:['rest','head','wow'],house:['point','rest'],rent:['point','rest'],abroad:['rest','up'],plant:['point','rest'],clock:['rest','head','sad'],bars:['point','rest'],hug:['up','up'],cta:['down','rest']};
 let i=0,playing=false,muted=false,timer=null;
 prog.innerHTML=S.map(()=>'<i></i>').join('');
 const draw=()=>{const s=S[i],po=POSE[s.p];const aT=s.w==='A',bT=s.w==='B';
@@ -168,9 +170,9 @@ document.getElementById('mute').onclick=e=>{muted=!muted;e.target.textContent='S
 window.__render=k=>{i=k;playing=true;draw()};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowLeft')document.getElementById('prev').click()});
 draw();
-const PT=[['1 · Vender a carta',[['Venda da carta','R$ 266.755,75'],['Parcelas pagas','− R$ 35.425,16']],'R$ 231.330,59'],
-['2 · Imóvel + aluguel',[['Imóvel em 225 meses','R$ 5.792.872,13'],['Aluguéis líquidos','+ R$ 3.599.354,67'],['Parcelas do consórcio','− R$ 2.341.348,74']],'R$ 7.050.878,06'],
-['3 · Crédito aplicado (1% a.m.)',[['Saldo bruto','R$ 8.884.365,08'],['Rendimento','R$ 7.817.342,08'],['Parcelas simuladas','− R$ 2.341.348,74']],'R$ 6.543.016,34']];
+const PT=[['Plano A · Vender a carta',[['Venda da carta','R$ 266.755,75'],['Parcelas pagas','− R$ 35.425,16']],'R$ 231.330,59'],
+['Plano B · Imóvel + aluguel',[['Imóvel em 225 meses','R$ 5.792.872,13'],['Aluguéis líquidos','+ R$ 3.599.354,67'],['Parcelas do consórcio','− R$ 2.341.348,74']],'R$ 7.050.878,06'],
+['Plano C · Crédito aplicado (1% a.m., média de mercado)',[['Saldo bruto','R$ 8.884.365,08'],['Rendimento','R$ 7.817.342,08'],['Parcelas simuladas','− R$ 2.341.348,74']],'R$ 6.543.016,34']];
 document.getElementById('paths').innerHTML=PT.map(([h,r,t])=>`<div class="path"><h3>${h}</h3>${r.map(([a,b])=>`<p><span>${a}</span><span>${b}</span></p>`).join('')}<div class="r">${t}</div></div>`).join('');
 const base=7050878.06,fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 document.getElementById('cmp').innerHTML=[['Mês 12',7050878.06],['Mês 24',6742660.28],['Mês 36',6433262.42]].map(([m,v])=>`<tr><td>${m}</td><td class="n">${fmt(v)}</td><td class="n">${v===base?'—':'− '+fmt(base-v)}</td></tr>`).join('');
@@ -181,17 +183,17 @@ Character B (Bia, Brazilian living abroad): ponytail, expressive reactions (surp
 Scene props drawn in the same line style, one at a time: a big sheet with a coin, a calendar, a bar splitting in half, a path forking into three arrows, a stack of coins growing, a small house growing into a building, coins flowing into a safe, a plant growing coins, a ticking clock, three tall bars, a heart, a speech bubble with a play icon.`;
 document.getElementById('leg').textContent=`1 milhão em crédito: como essa conta funciona? 🏡
 
-Carta de R$ 1.067.023 num grupo em andamento, parcela reduzida de R$ 2.952 até contemplar. Contemplando no mês 12, você tem 3 caminhos (alternativos, não se somam):
+Carta de R$ 1.067.023 num grupo em andamento, parcela reduzida de R$ 2.952 até contemplar. Contemplando no mês 12, a Bia, minha assessorada, tem Plano A, Plano B e Plano C (ela escolhe um, não se somam):
 
-1️⃣ Vender a carta → resultado estimado de R$ 231 mil
-2️⃣ Imóvel + aluguel → resultado projetado de R$ 7 milhões em 225 meses
-3️⃣ Crédito aplicado → resultado projetado de R$ 6,5 milhões
+🅰️ Vender a carta → resultado estimado de R$ 231 mil
+🅱️ Imóvel + aluguel → resultado projetado de R$ 7 milhões em 225 meses
+©️ Crédito aplicado a 1% ao mês, média de mercado hoje → resultado projetado de R$ 6,5 milhões
 
 Consórcio não é sorte. É planejamento: paciência com estratégia vira patrimônio, sem juros.
 
 Mora fora e quer construir patrimônio no Brasil? Me chama no direct que eu monto a simulação do seu plano.
 
-Simulação hipotética. Contemplação não garantida. Valorização, aluguéis e rendimentos são projeções.`;
+Simulação. Contemplação não garantida; valorização e aluguéis são projeções.`;
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='Copiado'}catch(e){b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',1800)});
 }
 </script>
