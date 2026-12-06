@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel Consórcio 1 Milhão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: conversa leve entre duas amigas, consultiva, sem juridiquês
+   IDEA: um caderno de esboço — o reel desenhado a nanquim antes de ir pro editor
+   PICTURE: tela vertical 9:16 com as duas bonequinhas conversando, cena a cena, com voz
+   COLOUR and TYPE: preto e branco puro; Patrick Hand para falas, Inter para dados
+   LAYOUT: player à esquerda, legenda e controles ao lado; roteiro, valores e prompts abaixo */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e3e3e3,#2a2a2a);--card:light-dark(#f6f6f6,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font:800 clamp(32px,5vw,50px)/1.05 Inter,sans-serif;margin:0 0 10px;text-wrap:balance;letter-spacing:-.02em}
+h2{font:800 28px/1.1 Inter,sans-serif;margin:0 0 16px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
+.top{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.phone{position:relative;aspect-ratio:9/16;width:100%;max-width:380px;border:3px solid var(--ink);border-radius:28px;overflow:hidden;background:#fff}
+.phone svg{position:absolute;inset:0;width:100%;height:100%}
+.prog{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:3px;z-index:2}
+.prog i{flex:1;height:3px;background:#ddd;border-radius:2px}.prog i.on{background:#111}
+.side{display:flex;flex-direction:column;gap:18px}
+.sub{font:26px/1.25 'Patrick Hand',cursive;min-height:4.2em;border-left:4px solid var(--ink);padding:4px 0 4px 16px}
+.who{font:600 13px Inter;color:var(--mut);margin-bottom:4px;font-family:Inter}
+.vals{background:var(--card);border-radius:14px;padding:14px 16px;font-size:15px;min-height:56px}
+.vals b{font-size:22px;display:block;white-space:nowrap}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 16px Inter;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--mut);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.path{border:2px solid var(--ink);border-radius:16px;padding:18px}
+.path h3{margin:0 0 8px;font:800 18px Inter}
+.path .r{font:800 26px Inter;white-space:nowrap;margin-top:10px}
+.path p{margin:4px 0;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.path p span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+pre{background:var(--card);border-radius:12px;padding:16px;white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 6px}
+.copyrow h3{margin:0;font:800 18px Inter}
+.speak{animation:bob .35s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:gr 1.2s ease-out both}
+@keyframes gr{from{transform:scaleY(0)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pp .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pp{from{transform:scale(0)}}
+.fade{animation:fd .5s ease both}@keyframes fd{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.speak,.grow,.pop,.fade{animation:none}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.phone{margin:auto}.paths{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<section class="band">
+<h1>“1 milhão em crédito: como essa conta funciona?” — versão AEICH</h1>
+<p class="lead">Mesmos valores e a mesma narrativa do reel de referência, recontados por você numa conversa com a Bia, brasileira que mora nos EUA. Aperte play para ver e ouvir a prévia: a voz é a do navegador, só para sentir o ritmo. Na tela não aparece texto nem número; os valores entram depois, na edição.</p>
+<div class="top">
+  <div class="phone" aria-label="Prévia vertical do reel">
+    <div class="prog" id="prog"></div>
+    <svg id="st" viewBox="0 0 360 640" role="img" aria-label="Duas bonequinhas conversando"></svg>
+  </div>
+  <div class="side">
+    <div><div class="who" id="who"></div><div class="sub" id="sub"></div></div>
+    <div class="vals" id="vals"></div>
+    <div class="ctrl">
+      <button class="pri" id="play">▶ Ver e ouvir</button>
+      <button id="prev" aria-label="Cena anterior">◀</button>
+      <button id="next" aria-label="Próxima cena">▶▶</button>
+      <button id="mute">Som: ligado</button>
+    </div>
+    <p class="note" id="cnt"></p>
+    <p class="note">Simulação hipotética. Contemplação não é garantida; valorização do imóvel, aluguéis e rendimento são projeções e não se somam entre os caminhos.</p>
+  </div>
+</div>
+</section>
+
+<section class="band">
+<h2>Os três caminhos depois de contemplar no mês 12</h2>
+<p class="lead">Carta de R$ 1.067.023,00 num grupo em andamento há 15 meses (225 meses restantes). Parcela cheia R$ 5.904,19, reduzida em 50% até contemplar: R$ 2.952,10. Os caminhos são alternativos.</p>
+<div class="paths" id="paths"></div>
+<table class="stack" style="margin-top:24px">
+<thead><tr><th>Contemplação</th><th>Caminho imóvel + aluguel</th><th>Diferença para o mês 12</th></tr></thead>
+<tbody id="cmp"></tbody>
+</table>
+</section>
+
+<section class="band">
+<h2>Roteiro cena a cena</h2>
+<table class="stack"><thead><tr><th>#</th><th>Quem fala</th><th>Fala</th><th>O que aparece</th></tr></thead><tbody id="rot"></tbody></table>
+
+<div class="copyrow"><h3>Prompt base para o gerador de vídeo</h3><button data-copy="pbase">Copiar</button></div>
+<pre id="pbase"></pre>
+<div class="copyrow"><h3>Legenda do post</h3><button data-copy="leg">Copiar</button></div>
+<pre id="leg"></pre>
+<p class="note">Valores tirados do reel de referência (transcrição do áudio e telas). Antes de postar, confirme a simulação no sistema da administradora e use os números do seu grupo real.</p>
+</section>
+
+<script>
+{
+const S=[
+{w:'B',t:'Ákylla, todo mundo fala que consórcio é pra quem não tem pressa. Vale a pena pra quem mora fora como eu?',v:'',p:'hook',d:'Bia chega com mala e avião ao fundo, cara de dúvida.'},
+{w:'A',t:'Vou te mostrar com números. Uma carta de 1 milhão e 67 mil, num grupo que já anda há 15 meses. Faltam 225.',v:'<b>R$ 1.067.023,00</b>grupo com 15 meses · 225 restantes',p:'card',d:'Ákylla mostra uma folha grande com uma moeda desenhada e um calendário.'},
+{w:'A',t:'A parcela cheia seria 5.904. Mas até contemplar você paga a reduzida: 2.952. Metade.',v:'<b>R$ 2.952,10</b>reduzida até contemplar (cheia R$ 5.904,19)',p:'half',d:'Uma barra cheia se parte ao meio; metade cai.'},
+{w:'B',t:'E se eu for contemplada no mês 12?',v:'',p:'cal',d:'Calendário com um círculo marcado; Bia aponta.'},
+{w:'A',t:'Aí você tem três caminhos. E atenção: eles não se somam. Você escolhe um.',v:'3 caminhos alternativos',p:'fork',d:'Um caminho se divide em três setas.'},
+{w:'A',t:'Caminho um: vender a carta contemplada, por uns 266 mil. Você pagou 35 mil de parcelas. Sobram 231 mil de resultado em um ano.',v:'<b>R$ 231.330,59</b>venda R$ 266.755,75 − parcelas R$ 35.425,16',p:'sell',d:'Ákylla entrega a folha para uma terceira mão; uma pilha de moedas aparece.'},
+{w:'B',t:'Em um ano?!',v:'',p:'wow',d:'Bia com as mãos na cabeça, estrelinhas.'},
+{w:'A',t:'Caminho dois: comprar hoje um imóvel de 1 milhão. Em 225 meses ele pode valer 5 milhões e 790 mil.',v:'<b>R$ 5.792.872,13</b>valor estimado do imóvel no fim do plano',p:'house',d:'Uma casa pequena cresce até virar prédio.'},
+{w:'A',t:'Somando 3 milhões e 600 mil de aluguel, e tirando 2 milhões e 340 mil de parcelas, o resultado projetado é de 7 milhões.',v:'<b>R$ 7.050.878,06</b>+ aluguéis R$ 3.599.354,67 − parcelas R$ 2.341.348,74',p:'rent',d:'Moedas saem da casa e enchem um cofre.'},
+{w:'B',t:'Eu aqui fora, e o imóvel no Brasil pagando a própria parcela…',v:'',p:'abroad',d:'Bia sorri, um avião liga ela à casa.'},
+{w:'A',t:'Caminho três: deixar o crédito rendendo na administradora. Na hipótese de 1% ao mês, ele chega a 8 milhões e 880 mil. Tirando as parcelas, 6 milhões e 540 mil.',v:'<b>R$ 6.543.016,34</b>saldo bruto R$ 8.884.365,08 − parcelas R$ 2.341.348,74',p:'plant',d:'Uma planta com moedas cresce num vaso.'},
+{w:'B',t:'E se eu não for contemplada no mês 12?',v:'',p:'clock',d:'Relógio com ponteiros girando; Bia preocupada.'},
+{w:'A',t:'Pra isso existe estratégia: sorteio, fidelidade de 6 e 12 meses, lance. Contemplando no mês 24, o projetado do imóvel fica em 6 milhões e 740 mil. No mês 36, 6 milhões e 430 mil.',v:'<b>R$ 6.742.660,28</b> mês 24 · <b>R$ 6.433.262,42</b> mês 36',p:'bars',d:'Três barras altas quase do mesmo tamanho.'},
+{w:'A',t:'Consórcio não é sorte, é planejamento. Paciência com estratégia vira patrimônio, sem juros.',v:'',p:'hug',d:'As duas fazem um toca-aqui; coração.'},
+{w:'A',t:'Se alguém te disse que consórcio não funciona, me chama no direct. Eu monto a simulação do seu plano.',v:'Chamada: direct',p:'cta',d:'Ákylla olha pra câmera e aponta para baixo.'}
+];
+const st=document.getElementById('st'),sub=document.getElementById('sub'),who=document.getElementById('who'),vals=document.getElementById('vals'),prog=document.getElementById('prog'),cnt=document.getElementById('cnt');
+const K='stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const fig=(x,hair,arms,talk,face)=>{const m=face==='wow'?'<ellipse cx="0" cy="-118" rx="6" ry="8" fill="#111"/>':face==='sad'?'<path d="M-8 -112 q8 -7 16 0"/>':talk?'<ellipse cx="0" cy="-116" rx="7" ry="4" fill="#111"/>':'<path d="M-9 -118 q9 9 18 0"/>';
+const h=hair==='bun'?'<circle cx="0" cy="-172" r="12" fill="#111"/>':'<path d="M22 -150 q26 10 18 46"/>';
+return `<g transform="translate(${x} 470)"><g class="${talk?'speak':''}">${h}<circle cx="0" cy="-130" r="30" fill="#fff"/><circle cx="-10" cy="-134" r="3.5" fill="#111"/><circle cx="10" cy="-134" r="3.5" fill="#111"/>${m}<path d="M0 -100 V10"/><path d="M0 10 L-24 90 M0 10 L24 90"/><path d="M0 -10 L-34 30 H34 Z" fill="#fff"/>${arms}</g></g>`};
+const AR={rest:'<path d="M0 -80 L-30 -30 M0 -80 L30 -30"/>',point:'<path d="M0 -80 L-30 -30 M0 -80 L50 -110"/>',pointL:'<path d="M0 -80 L-50 -110 M0 -80 L30 -30"/>',up:'<path d="M0 -80 L-34 -140 M0 -80 L34 -140"/>',head:'<path d="M0 -80 L-26 -150 L-12 -160 M0 -80 L26 -150 L12 -160"/>',hold:'<path d="M0 -80 L40 -70 M0 -80 L36 -50"/>',down:'<path d="M0 -80 L-30 -30 M0 -80 L40 -20"/>'};
+const coin=(x,y,r=13)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r*.55}"/>`;
+const stack=(x,y,n)=>Array.from({length:n},(_,i)=>`<ellipse cx="${x}" cy="${y-i*9}" rx="18" ry="6" fill="#fff"/>`).join('');
+const P={
+hook:()=>`<g class="fade"><path d="M40 110 l40 10 l30 -16 l-6 12 l18 4 l-50 4 l-28 18 l6 -16 z" fill="#fff"/><rect x="300" y="500" width="40" height="56" rx="8" fill="#fff"/><path d="M310 500 v-12 h20 v12"/></g><g class="pop"><text x="0" y="0" opacity="0"></text><path d="M222 230 q0 -26 22 -26 q22 0 22 22 q0 16 -18 22 v14"/><circle cx="248" cy="268" r="3" fill="#111"/></g>`,
+card:()=>`<g class="pop"><rect x="110" y="120" width="140" height="110" rx="10" fill="#fff"/>${coin(180,165,24)}<path d="M128 210 h104"/></g><g class="fade"><rect x="40" y="70" width="60" height="54" rx="6" fill="#fff"/><path d="M40 86 h60"/>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<circle cx="${50+c*13}" cy="${98+r*10}" r="1.8" fill="#111"/>`).join('')).join('')}</g>`,
+half:()=>`<g><rect x="70" y="150" width="220" height="40" rx="8" fill="#fff"/><path d="M180 140 v60" stroke-dasharray="6 8"/><g class="fade" style="animation-delay:.6s"><rect x="186" y="200" width="104" height="40" rx="8" fill="#fff" transform="rotate(14 238 220)"/></g><rect x="70" y="150" width="110" height="40" rx="8" fill="#111"/></g>`,
+cal:()=>`<g class="pop"><rect x="110" y="100" width="140" height="130" rx="10" fill="#fff"/><path d="M110 132 h140 M140 90 v20 M220 90 v20"/>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<circle cx="${132+c*32}" cy="${158+r*26}" r="3" fill="#111"/>`).join('')).join('')}<circle cx="228" cy="210" r="15"/></g>`,
+fork:()=>`<g class="fade"><path d="M180 260 V180 M180 180 L90 100 M180 180 V80 M180 180 L270 100"/><path d="M78 118 l12 -18 l18 12 M168 92 l12 -14 l12 14 M252 112 l18 -12 l12 18"/>${coin(90,70,14)}<path d="M168 50 l12 -12 l12 12 v14 h-24 z" fill="#fff"/><path d="M258 72 c0 -20 24 -20 24 0" />${'<rect x="256" y="60" width="28" height="10" rx="3" fill="#fff"/>'}</g>`,
+sell:()=>`<g class="fade"><rect x="140" y="140" width="80" height="58" rx="8" fill="#fff" transform="rotate(-8 180 170)"/><path d="M300 150 h-60 l-14 10"/></g><g class="grow">${stack(180,290,6)}</g>`,
+wow:()=>`<g class="pop">${[[60,150],[110,110],[300,140],[250,100]].map(([x,y])=>`<path d="M${x} ${y-12} v24 M${x-12} ${y} h24 M${x-8} ${y-8} l16 16 M${x+8} ${y-8} l-16 16" stroke-width="3"/>`).join('')}</g>`,
+house:()=>`<g class="grow"><path d="M140 290 V200 L180 166 L220 200 V290 Z" fill="#fff"/><rect x="168" y="250" width="24" height="40"/></g><g class="grow" style="animation-delay:.8s"><rect x="240" y="110" width="70" height="180" fill="#fff"/>${[0,1,2,3,4].map(r=>`<path d="M254 ${132+r*30} h12 M284 ${132+r*30} h12"/>`).join('')}</g><path d="M60 280 L110 200 l-4 18 M110 200 l-18 4" class="fade"/>`,
+rent:()=>`<g><path d="M70 250 V170 L110 140 L150 170 V250 Z" fill="#fff"/><rect x="220" y="190" width="90" height="60" rx="12" fill="#fff"/><path d="M250 190 v-10 h30 v10"/></g><g class="fade">${[0,1,2].map(i=>`<g style="animation:fd .4s ${i*.4}s both">${coin(160+i*22,190-i*12,10)}</g>`).join('')}</g>`,
+abroad:()=>`<g class="fade"><path d="M70 120 q110 -80 220 20" stroke-dasharray="4 10"/><path d="M175 72 l26 8 l18 -10 l-4 8 l12 3 l-32 3 l-18 12 l4 -10 z" fill="#fff"/><path d="M270 180 V130 L295 110 L320 130 V180 Z" fill="#fff"/></g><g class="pop"><path d="M60 170 c-14 -18 -36 0 -18 18 l18 16 l18 -16 c18 -18 -4 -36 -18 -18" fill="#fff"/></g>`,
+plant:()=>`<g><path d="M150 300 h60 l-8 -50 h-44 z" fill="#fff"/></g><g class="grow"><path d="M180 250 V120 M180 200 q-40 -10 -44 -40 M180 170 q40 -10 44 -40"/>${coin(136,152,12)}${coin(226,122,12)}${coin(180,108,14)}</g><path d="M260 280 q30 -50 50 -150 M296 140 l14 -10 l4 16" class="fade"/>`,
+clock:()=>`<g class="pop"><circle cx="180" cy="180" r="70" fill="#fff"/><path d="M180 180 V130"/><path d="M180 180 L216 196" style="transform-origin:180px 180px;animation:spin 3s linear infinite"/><circle cx="180" cy="180" r="5" fill="#111"/></g><style>@keyframes spin{to{transform:rotate(360deg)}}</style>`,
+bars:()=>`<g><path d="M70 270 H300"/>${[[90,170],[160,160],[230,152]].map(([x,h],i)=>`<rect class="grow" style="animation-delay:${i*.3}s" x="${x}" y="${270-h}" width="46" height="${h}" rx="4" fill="${i?'#fff':'#111'}"/>`).join('')}</g>`,
+hug:()=>`<g class="pop"><path d="M180 190 c-24 -30 -64 0 -32 30 l32 28 l32 -28 c32 -30 -8 -60 -32 -30" fill="#111"/></g>`,
+cta:()=>`<g class="fade"><path d="M70 120 h220 a14 14 0 0 1 14 14 v70 a14 14 0 0 1 -14 14 h-150 l-26 22 v-22 h-44 a14 14 0 0 1 -14 -14 v-70 a14 14 0 0 1 14 -14z" fill="#fff"/><path d="M110 165 l40 -24 v48 z" fill="#111"/><path d="M180 150 h80 M180 175 h60" /></g>`
+};
+const POSE={hook:['rest','up','x'],card:['hold','rest'],half:['point','rest'],cal:['rest','pointL'],fork:['up','rest'],sell:['hold','rest'],wow:['rest','head','wow'],house:['point','rest'],rent:['point','rest'],abroad:['rest','up'],plant:['point','rest'],clock:['rest','head','sad'],bars:['point','rest'],hug:['up','up'],cta:['down','rest']};
+let i=0,playing=false,muted=false,timer=null;
+prog.innerHTML=S.map(()=>'<i></i>').join('');
+const draw=()=>{const s=S[i],po=POSE[s.p];const aT=s.w==='A',bT=s.w==='B';
+st.innerHTML=`<rect width="360" height="640" fill="#fff"/><g ${K}><path d="M20 562 H340" stroke-width="3"/>${P[s.p]()}${fig(110,'bun',AR[po[0]],aT&&playing)}${fig(250,'tail',AR[po[1]].replace('M0 -80 L50 -110','M0 -80 L-50 -110'),bT&&playing,po[2])}</g>`;
+who.textContent=s.w==='A'?'Ákylla (coque)':'Bia (rabo de cavalo) · mora nos EUA';sub.textContent=s.t;vals.innerHTML=s.v||'<span class="note">Sem valor nesta cena.</span>';
+[...prog.children].forEach((e,k)=>e.classList.toggle('on',k<=i));cnt.textContent=`Cena ${i+1} de ${S.length}`;};
+const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang))}catch(e){return[]}};
+const say=()=>{clearTimeout(timer);const s=S[i];const ms=Math.max(2600,s.t.length*62);
+const go=()=>{if(!playing)return;if(i<S.length-1){i++;draw();say()}else{playing=false;document.getElementById('play').textContent='▶ Ver e ouvir de novo';draw()}};
+if(muted||!('speechSynthesis' in window)){timer=setTimeout(go,ms);return}
+try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.t);u.lang='pt-BR';const vs=voices();if(vs.length)u.voice=vs[s.w==='A'?0:Math.min(1,vs.length-1)];u.pitch=s.w==='A'?1:1.25;u.rate=1.05;let done=false;u.onend=()=>{if(!done){done=true;setTimeout(go,350)}};speechSynthesis.speak(u);timer=setTimeout(()=>{if(!done){done=true;go()}},ms+4000)}catch(e){timer=setTimeout(go,ms)}};
+const stop=()=>{playing=false;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}document.getElementById('play').textContent='▶ Ver e ouvir';draw()};
+document.getElementById('play').onclick=()=>{if(playing){stop();return}if(i===S.length-1)i=0;playing=true;document.getElementById('play').textContent='❚❚ Pausar';draw();say()};
+document.getElementById('next').onclick=()=>{i=Math.min(S.length-1,i+1);draw();if(playing)say()};
+document.getElementById('prev').onclick=()=>{i=Math.max(0,i-1);draw();if(playing)say()};
+document.getElementById('mute').onclick=e=>{muted=!muted;e.target.textContent='Som: '+(muted?'desligado':'ligado');if(muted)try{speechSynthesis.cancel()}catch(x){}if(playing)say()};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowLeft')document.getElementById('prev').click()});
+draw();
+const PT=[['1 · Vender a carta',[['Venda da carta','R$ 266.755,75'],['Parcelas pagas','− R$ 35.425,16']],'R$ 231.330,59'],
+['2 · Imóvel + aluguel',[['Imóvel em 225 meses','R$ 5.792.872,13'],['Aluguéis líquidos','+ R$ 3.599.354,67'],['Parcelas do consórcio','− R$ 2.341.348,74']],'R$ 7.050.878,06'],
+['3 · Crédito aplicado (1% a.m.)',[['Saldo bruto','R$ 8.884.365,08'],['Rendimento','R$ 7.817.342,08'],['Parcelas simuladas','− R$ 2.341.348,74']],'R$ 6.543.016,34']];
+document.getElementById('paths').innerHTML=PT.map(([h,r,t])=>`<div class="path"><h3>${h}</h3>${r.map(([a,b])=>`<p><span>${a}</span><span>${b}</span></p>`).join('')}<div class="r">${t}</div></div>`).join('');
+const base=7050878.06,fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+document.getElementById('cmp').innerHTML=[['Mês 12',7050878.06],['Mês 24',6742660.28],['Mês 36',6433262.42]].map(([m,v])=>`<tr><td>${m}</td><td class="n">${fmt(v)}</td><td class="n">${v===base?'—':'− '+fmt(base-v)}</td></tr>`).join('');
+document.getElementById('rot').innerHTML=S.map((s,k)=>`<tr><td>${k+1}</td><td>${s.w==='A'?'Ákylla':'Bia'}</td><td>${s.t}</td><td>${s.d}</td></tr>`).join('');
+document.getElementById('pbase').textContent=`Two minimalist black-and-white stick figure women in dialogue, clean white background, thick black line art, no color, no text, no letters, no numbers on screen, smooth friendly 2D animation, vertical video 9:16.
+Character A (Ákylla, consultant): hair in a round top bun, calm confident gestures, often pointing at simple props.
+Character B (Bia, Brazilian living abroad): ponytail, expressive reactions (surprise, hands on head, smiling).
+Scene props drawn in the same line style, one at a time: a big sheet with a coin, a calendar, a bar splitting in half, a path forking into three arrows, a stack of coins growing, a small house growing into a building, coins flowing into a safe, a plant growing coins, a ticking clock, three tall bars, a heart, a speech bubble with a play icon.`;
+document.getElementById('leg').textContent=`1 milhão em crédito: como essa conta funciona? 🏡
+
+Carta de R$ 1.067.023 num grupo em andamento, parcela reduzida de R$ 2.952 até contemplar. Contemplando no mês 12, você tem 3 caminhos (alternativos, não se somam):
+
+1️⃣ Vender a carta → resultado estimado de R$ 231 mil
+2️⃣ Imóvel + aluguel → resultado projetado de R$ 7 milhões em 225 meses
+3️⃣ Crédito aplicado → resultado projetado de R$ 6,5 milhões
+
+Consórcio não é sorte. É planejamento: paciência com estratégia vira patrimônio, sem juros.
+
+Mora fora e quer construir patrimônio no Brasil? Me chama no direct que eu monto a simulação do seu plano.
+
+Simulação hipotética. Contemplação não garantida. Valorização, aluguéis e rendimentos são projeções.`;
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='Copiado'}catch(e){b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',1800)});
+}
+</script>
+</body>
+</html>
