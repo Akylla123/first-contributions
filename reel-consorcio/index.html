@@ -128,7 +128,7 @@ const K='stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="
 const fig=(x,hair,arms,talk,face)=>{const m=face==='wow'?'<ellipse cx="0" cy="-118" rx="6" ry="8" fill="#111"/>':face==='sad'?'<path d="M-8 -112 q8 -7 16 0"/>':talk?'<ellipse cx="0" cy="-116" rx="7" ry="4" fill="#111"/>':'<path d="M-9 -118 q9 9 18 0"/>';
 const h=hair==='bun'?'<circle cx="0" cy="-172" r="12" fill="#111"/>':'<path d="M22 -150 q26 10 18 46"/>';
 return `<g transform="translate(${x} 470)"><g class="${talk?'speak':''}">${h}<circle cx="0" cy="-130" r="30" fill="#fff"/><circle cx="-10" cy="-134" r="3.5" fill="#111"/><circle cx="10" cy="-134" r="3.5" fill="#111"/>${m}<path d="M0 -100 V10"/><path d="M0 10 L-24 90 M0 10 L24 90"/><path d="M0 -10 L-34 30 H34 Z" fill="#fff"/>${arms}</g></g>`};
-const AR={rest:'<path d="M0 -80 L-30 -30 M0 -80 L30 -30"/>',point:'<path d="M0 -80 L-30 -30 M0 -80 L50 -110"/>',pointL:'<path d="M0 -80 L-50 -110 M0 -80 L30 -30"/>',up:'<path d="M0 -80 L-34 -140 M0 -80 L34 -140"/>',head:'<path d="M0 -80 L-26 -150 L-12 -160 M0 -80 L26 -150 L12 -160"/>',hold:'<path d="M0 -80 L40 -70 M0 -80 L36 -50"/>',down:'<path d="M0 -80 L-30 -30 M0 -80 L40 -20"/>'};
+const AR={rest:'<path d="M0 -80 L-30 -30 M0 -80 L30 -30"/>',point:'<path d="M0 -80 L-30 -30 M0 -80 L50 -110"/>',pointL:'<path d="M0 -80 L-50 -110 M0 -80 L30 -30"/>',up:'<path d="M0 -80 L-42 -96 L-56 -146 M0 -80 L42 -96 L56 -146"/>',head:'<path d="M0 -80 L-44 -104 L-30 -150 M0 -80 L44 -104 L30 -150"/>',hold:'<path d="M0 -80 L40 -70 M0 -80 L36 -50"/>',down:'<path d="M0 -80 L-30 -30 M0 -80 L40 -20"/>'};
 const coin=(x,y,r=13)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r*.55}"/>`;
 const stack=(x,y,n)=>Array.from({length:n},(_,i)=>`<ellipse cx="${x}" cy="${y-i*9}" rx="18" ry="6" fill="#fff"/>`).join('');
 const P={
@@ -165,6 +165,7 @@ document.getElementById('play').onclick=()=>{if(playing){stop();return}if(i===S.
 document.getElementById('next').onclick=()=>{i=Math.min(S.length-1,i+1);draw();if(playing)say()};
 document.getElementById('prev').onclick=()=>{i=Math.max(0,i-1);draw();if(playing)say()};
 document.getElementById('mute').onclick=e=>{muted=!muted;e.target.textContent='Som: '+(muted?'desligado':'ligado');if(muted)try{speechSynthesis.cancel()}catch(x){}if(playing)say()};
+window.__render=k=>{i=k;playing=true;draw()};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowLeft')document.getElementById('prev').click()});
 draw();
 const PT=[['1 · Vender a carta',[['Venda da carta','R$ 266.755,75'],['Parcelas pagas','− R$ 35.425,16']],'R$ 231.330,59'],
